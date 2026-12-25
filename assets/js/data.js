@@ -20,7 +20,7 @@ const SHOP = {
   whatsapp: "212676047175",        // رقم واتساب بلا + (باش توصل الرسالة)
 
   /* رابط الموقع (الكانونيك) */
-  siteUrl: "https://dar-alhalwa.on.ma",
+  siteUrl: "https://daralhalwa.on.ma",
 
   currency: "درهم",
 
@@ -66,6 +66,12 @@ const PRODUCTS = [
     img: "assets/img/almond-sweets.jpg",
   },
   {
+    id: "briouat-kefta",
+    group: "core",
+    name: "بريوات بالكفتة",
+    desc: "بريوات بالكفتة معمورة ومقلية، بالسمسم، كتقدم سخونة.",
+    price: 170,          // ✅ ثمن مؤكد
+    unit: "الكيلو",
     confirm: false,
     img: "assets/img/briouat-kefta.jpg",
   },
@@ -98,7 +104,6 @@ const PRODUCTS = [
     unit: "الصينية",     // ✅ الوحدة مؤكدة
     confirm: false,
     badge: "حسب الطلب",
-    note: "خاص الطلب قبل 24 ساعة (⚠️ المدة خاصها تأكيد)",
     img: "assets/img/bastilla-hout.jpg",
   },
   {
@@ -110,7 +115,6 @@ const PRODUCTS = [
     unit: "الصينية",     // ✅ الوحدة مؤكدة
     confirm: false,
     badge: "حسب الطلب",
-    note: "خاص الطلب قبل 24 ساعة (⚠️ المدة خاصها تأكيد)",
     img: "assets/img/bastilla-louz.jpg",
   },
 
@@ -136,18 +140,42 @@ const PRODUCTS = [
     img: "assets/img/ghriba.jpg",
   },
   {
+    id: "chebakia",
+    group: "more",
+    name: "شباكية",
+    desc: "شباكية معسلة بالسمسم، مقرمشة من برا وطرية من داخل.",
+    price: 120,          // ✅ ثمن مؤكد
+    unit: "الكيلو",
     confirm: false,
     img: "assets/img/chebakia.jpg",
   },
   {
+    id: "mqroute",
+    group: "more",
+    name: "مقروط",
+    desc: "مقروط بالتمر واللوز، معسل ومرشوش بالسمسم.",
+    price: 170,          // ✅ ثمن مؤكد
+    unit: "الكيلو",
     confirm: false,
     img: "assets/img/mqroute.jpg",
   },
   {
+    id: "sellou",
+    group: "more",
+    name: "سلو",
+    desc: "سلو باللوز والسمسم والدقيق المحمص، بالعسل والقرفة.",
+    price: 90,           // ✅ ثمن مؤكد
+    unit: "الكيلو",
     confirm: false,
     img: "assets/img/sellou.jpg",
   },
   {
+    id: "ghriouch",
+    group: "more",
+    name: "غريوش",
+    desc: "غريوش باللوز والسمسم، مضفور ومعسل.",
+    price: 120,          // ✅ ثمن مؤكد
+    unit: "الكيلو",
     confirm: false,
     img: "assets/img/ghriouch.jpg",
   },
@@ -172,7 +200,27 @@ const PRODUCTS = [
     img: "assets/img/warqa.jpg",
   },
   {
+    id: "gift-box",
+    group: "more",
+    name: "علبة الهدايا",
+    desc: "علبة فيها تشكيلة من الحلويات، كتصلح للعيد والمناسبات.",
+    price: 200,          // ✅ ثمن مؤكد
+    unit: "العلبة",
     confirm: false,
     img: "assets/img/gift-box.jpg",
   },
+];
+
+/* --------------------------------------------------------------------------
+   التصنيفات (الأزرار اللي فوق الحلويات)
+   كل تصنيف عندو لائحة id ديال المنتوجات. المنتوج اللي ماكاينش هناك كيبان غير
+   فـ «الكل».
+   -------------------------------------------------------------------------- */
+const CATEGORIES = [
+  { id: "all", label: "الكل", ids: null },
+  { id: "louz", label: "حلويات اللوز", ids: ["briouat-louz", "almond-sweets", "mhancha-louz", "kaab-ghzal", "sfiha-louz", "sellou"] },
+  { id: "bastilla", label: "بسطيلة", ids: ["bastilla-hout", "bastilla-louz", "warqa"] },
+  { id: "atay", label: "مع أتاي", ids: ["fekkas", "ghriba", "ghriouch", "mqroute", "chebakia"] },
+  { id: "malha", label: "مالحة", ids: ["briouat-kefta"] },
+  { id: "hadaya", label: "هدايا", ids: ["gift-box"] },
 ];

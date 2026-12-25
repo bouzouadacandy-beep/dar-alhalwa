@@ -1,0 +1,10 @@
+import puppeteer from 'puppeteer-core';
+const b = await puppeteer.launch({executablePath:'/usr/bin/google-chrome', headless:'new', args:['--no-sandbox','--font-render-hinting=none']});
+const p = await b.newPage();
+await p.setViewport({width:1200,height:630,deviceScaleFactor:1});
+const resp = await p.goto('http://127.0.0.1:8099/og-tmp.html',{waitUntil:'networkidle0'});
+console.log('status', resp && resp.status(), 'title', await p.title(), 'len', (await p.content()).length);
+console.log('imgok', await p.evaluate(()=>{const i=document.querySelector('.og img');return i? i.naturalWidth+'x'+i.naturalHeight : 'none';}));
+await new Promise(r=>setTimeout(r,600));
+await p.screenshot({path:'/tmp/og.png'});
+await b.close();

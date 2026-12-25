@@ -961,6 +961,7 @@ svg {
 }
 
 .field input,
+.field select,
 .field textarea {
   width: 100%;
   padding: 0.7rem 0.85rem;
@@ -984,6 +985,7 @@ svg {
 }
 
 .field input:focus,
+.field select:focus,
 .field textarea:focus {
   outline: none;
   border-color: var(--green-mid);
@@ -991,6 +993,7 @@ svg {
 }
 
 .field input[aria-invalid="true"],
+.field select[aria-invalid="true"],
 .field textarea[aria-invalid="true"] {
   border-color: var(--burgundy);
   background: #fdf6f3;
@@ -1267,4 +1270,144 @@ button.linkbtn {
   display: inline-flex;
   align-items: center;
   gap: var(--sp-2);
+}
+
+/* ---------- 12. التصنيفات، كيفاش تطلب، ولمّة اللمس ---------- */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  padding: 0.15rem 0 0.35rem;
+  margin: 0 0 var(--sp-4);
+}
+
+.chip {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 1.05rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--green);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.chip:hover {
+  border-color: var(--gold);
+}
+
+.chip.is-on {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--cream);
+}
+
+.chip:active {
+  transform: translateY(1px);
+}
+
+.group__title[hidden],
+.card[hidden] {
+  display: none !important;
+}
+
+.section--steps {
+  background: var(--cream);
+}
+
+.steps {
+  list-style: none;
+  margin: var(--sp-5) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--sp-3);
+  counter-reset: none;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  grid-template-areas:
+    "num title"
+    "num text";
+  gap: 0 0.85rem;
+  align-items: start;
+  padding: var(--sp-4);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.step__num {
+  grid-area: num;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.step__title {
+  grid-area: title;
+  margin: 0 0 0.15rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--green);
+}
+
+.step__text {
+  grid-area: text;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+.steps__note {
+  margin: var(--sp-4) 0 0;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--burgundy);
+}
+
+/* select: keep the arrow visible on the correct side in RTL */
+.field select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b5a41' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-position: 0.9rem center;
+  background-size: 18px 18px;
+  background-repeat: no-repeat;
+  padding-inline-start: 2.4rem;
+  min-height: 44px;
+}
+
+/* touch targets */
+.btn,
+.linkbtn,
+.card__ask,
+.qty__btn,
+.chip {
+  min-height: 44px;
+}
+
+@media (min-width: 720px) {
+  .steps {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--sp-4);
+  }
 }

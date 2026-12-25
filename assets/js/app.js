@@ -210,6 +210,7 @@
 
   /* ---------- قراءة الفورم ---------- */
   var form = $("#order-form");
+  var cityOther = $("#f-city-other");
   var fields = {
     name: $("#f-name"),
     phone: $("#f-phone"),
@@ -228,7 +229,7 @@
     return {
       name: fields.name.value.trim(),
       phone: fields.phone.value.trim(),
-      city: fields.city.value.trim(),
+      city: fields.city.value === "__other" ? cityOther.value.trim() : fields.city.value.trim(),
       address: fields.address.value.trim(),
       note: fields.note.value.trim(),
     };
@@ -286,7 +287,7 @@
 
     card.innerHTML =
       '<div class="card__media">' +
-      '<img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async" width="1448" height="1086" />' +
+      '<img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async" width="1200" height="900" />' +
       (p.badge ? '<span class="card__badge">' + esc(p.badge) + "</span>" : "") +
       "</div>" +
       '<div class="card__body">' +
@@ -460,6 +461,70 @@
   }
 
   /* ---------- التشغيل ---------- */
+  function initCitySelect() {
+    var sel = fields.city;
+    if (!sel) return;
+    SHOP.deliveryTowns.forEach(function (town) {
+      var opt = document.createElement("option");
+      opt.value = town;
+      opt.textContent = town;
+      sel.appendChild(opt);
+    });
+    var other = document.createElement("option");
+    other.value = "__other";
+    other.textContent = "مدينة أخرى";
+    sel.appendChild(other);
+
+    sel.addEventListener("change", function () {
+      var isOther = sel.value === "__other";
+      cityOther.hidden = !isOther;
+      if (isOther) cityOther.focus();
+      else clearFieldError(sel);
+    });
+  }
+
+  /* ---------- التصنيفات ---------- */
+  function initChips() {
+    var box = $("#chips");
+    if (!box) return;
+    var cards = Array.prototype.slice.call(document.querySelectorAll("[data-product]"));
+
+    CATEGORIES.forEach(function (cat, i) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chip" + (i === 0 ? " is-on" : "");
+      btn.textContent = cat.label;
+      btn.setAttribute("data-cat", cat.id);
+      btn.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+      btn.addEventListener("click", function () {
+        box.querySelectorAll(".chip").forEach(function (c) {
+          var on = c === btn;
+          c.classList.toggle("is-on", on);
+          c.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        applyCategory(cat);
+      });
+      box.appendChild(btn);
+    });
+
+    function applyCategory(cat) {
+      cards.forEach(function (card) {
+        var id = card.getAttribute("data-product");
+        var show = !cat.ids || cat.ids.indexOf(id) !== -1;
+        card.hidden = !show;
+      });
+      ["core", "more"].forEach(function (g) {
+        var grid = document.getElementById("grid-" + g);
+        var title = document.getElementById("group-" + g);
+        if (!grid || !title) return;
+        var any = Array.prototype.some.call(grid.children, function (c) {
+          return !c.hidden;
+        });
+        title.hidden = !any;
+      });
+    }
+  }
+
   function initTexts() {
     document.querySelectorAll("[data-shop-name]").forEach(function (n) {
       n.textContent = SHOP.name;
@@ -557,6 +622,8 @@
   loadCart();
   initTexts();
   renderProducts();
+  initChips();
+  initCitySelect();
   initEvents();
   renderCart();
   setContact(contactSaved());
