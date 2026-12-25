@@ -149,7 +149,6 @@
     lines.push("");
     lines.push(SHOP.preorderNote + ".");
     lines.push("الموقع: " + SHOP.siteUrl);
-    lines.push("الدفع عند التسليم ولا عند الاستلام من المحل.");
     return lines.join("\n");
   }
 
@@ -537,9 +536,6 @@
     });
     document.querySelectorAll("[data-delivery-note]").forEach(function (n) {
       n.textContent = SHOP.deliveryNote;
-    });
-    document.querySelectorAll("[data-delivery-zones]").forEach(function (n) {
-      n.textContent = SHOP.deliveryZones;
     });
     document.querySelectorAll("[data-payment-note]").forEach(function (n) {
       n.textContent = SHOP.paymentNote;

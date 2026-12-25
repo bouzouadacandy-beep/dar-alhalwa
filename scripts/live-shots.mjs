@@ -1,0 +1,21 @@
+import puppeteer from 'puppeteer-core';
+const b = await puppeteer.launch({executablePath:'/usr/bin/google-chrome', headless:'new', args:['--no-sandbox','--font-render-hinting=none']});
+const p = await b.newPage();
+await p.setViewport({width:390,height:844,deviceScaleFactor:2});
+await p.goto('https://bouzouadacandy-beep.github.io/dar-alhalwa/',{waitUntil:'networkidle2', timeout:60000});
+await p.evaluate(()=>{document.querySelectorAll('img[loading="lazy"]').forEach(i=>i.loading='eager');});
+await new Promise(r=>setTimeout(r,2000));
+await p.evaluate(()=>document.querySelector('#products').scrollIntoView({block:'start'}));
+await new Promise(r=>setTimeout(r,600));
+await p.screenshot({path:'/tmp/shots/live-chips.png'});
+const st = await p.$('#howto');
+await p.evaluate(()=>document.querySelector('#howto').scrollIntoView({block:'center'}));
+await new Promise(r=>setTimeout(r,600));
+await st.screenshot({path:'/tmp/shots/live-steps.png'});
+// chips filter check + no phone at rest
+await p.click('.chip[data-cat="malha"]');
+await new Promise(r=>setTimeout(r,500));
+const vis = await p.evaluate(()=>[...document.querySelectorAll('[data-product]')].filter(c=>!c.hidden).map(c=>c.getAttribute('data-product')));
+const chk = await p.evaluate(()=>({phone:document.documentElement.outerHTML.includes('0676047175'), cards:document.querySelectorAll('[data-product]').length}));
+console.log(JSON.stringify({vis, chk}));
+await b.close();
