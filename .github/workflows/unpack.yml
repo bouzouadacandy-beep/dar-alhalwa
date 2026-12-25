@@ -8,14 +8,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unzip site into repo root
+      - name: Unzip any uploaded package into the repo root
         run: |
-          unzip -o dar-alhalwa-site.zip -d .
-          rm -f dar-alhalwa-site.zip
+          shopt -s nullglob
+          for z in *.zip; do unzip -o "$z" -d .; rm -f "$z"; done
       - name: Commit site files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Deploy site files from dar-alhalwa-site.zip" || echo "nothing to commit"
+          git commit -m "Deploy site files from the uploaded package" || echo "nothing to commit"
           git push
