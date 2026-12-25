@@ -1,0 +1,50 @@
+[
+ {
+  "name": "briouat-kefta",
+  "kind": "real",
+  "author": "jlastras",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Briouat_-_Kefta.jpg"
+ },
+ {
+  "name": "fekkas",
+  "kind": "real",
+  "author": "فاطمة الزهراء (Wikimedia Commons)",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Faqas.jpg"
+ },
+ {
+  "name": "bastilla-hout",
+  "kind": "real",
+  "author": "الحمازي",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Moroccan_pastilla_baked_and_topped_with_crushed_almonds_in_a_pan.jpg"
+ },
+ {
+  "name": "kaab-ghzal",
+  "kind": "real",
+  "author": "2kbfloppadisk",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Kaab_al-Ghazal_rolls.jpg"
+ },
+ {
+  "name": "ghriba",
+  "kind": "real",
+  "author": "Moussa Idrissi",
+  "license": "Pexels License",
+  "license_url": "https://www.pexels.com/license/",
+  "page": "https://www.pexels.com/photo/traditional-moroccan-almond-cookies-on-wooden-board-30068449/"
+ },
+ {
+  "name": "chebakia",
+  "kind": "real",
+  "author": "Moussa Idrissi",
+  "license": "Pexels License",
+  "license_url": "https://www.pexels.com/license/",
+  "page": "https://www.pexels.com/photo/moroccan-sesame-honey-chebakia-ghriba-close-up-30068451/"
+ }
+]
