@@ -156,9 +156,9 @@ const PRODUCTS = [
     group: "more",
     name: "صفيحة باللوز",
     desc: "صفيحة باللوز مقطعة مربعات، باللوز المحمص فوقها.",
-    price: 170,          // ⚠️ ما تأكدش — بدّلو
+    price: 170,          // ✅ ثمن مؤكد
     unit: "الكيلو",
-    confirm: true,
+    confirm: false,
     img: "assets/img/sfiha-louz.jpg",
   },
   {
