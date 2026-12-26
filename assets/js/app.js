@@ -149,6 +149,7 @@
     lines.push("");
     lines.push(SHOP.preorderNote + ".");
     lines.push("الموقع: " + SHOP.siteUrl);
+    lines.push("الدفع عند التسليم ولا عند الاستلام من المحل.");
     return lines.join("\n");
   }
 
