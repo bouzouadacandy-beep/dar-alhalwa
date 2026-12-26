@@ -1,0 +1,11 @@
+import puppeteer from 'puppeteer-core';
+const b = await puppeteer.launch({executablePath:'/usr/bin/google-chrome', headless:'new', args:['--no-sandbox']});
+const p = await b.newPage();
+await p.setViewport({width:390,height:844,deviceScaleFactor:2});
+await p.goto('https://bouzouadacandy-beep.github.io/dar-alhalwa/',{waitUntil:'networkidle2',timeout:60000});
+await new Promise(r=>setTimeout(r,1200));
+const msg = await p.evaluate(()=>window.__shop.buildOrderText([{name:'بسطيلة بالحوت',price:1200,qty:1,unit:'الصينية'}],{name:'عبدو',phone:'0600000000',city:'سلا',address:'حي السلام',note:''}));
+console.log(msg);
+console.log('---canonical---', await p.evaluate(()=>document.querySelector('link[rel=canonical]').href));
+console.log('---footerDomain---', await p.evaluate(()=>document.body.innerText.includes('daralhalwa.on.ma')));
+await b.close();

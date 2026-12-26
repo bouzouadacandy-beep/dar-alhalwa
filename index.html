@@ -19,6 +19,9 @@
 <meta name="twitter:image" content="https://daralhalwa.on.ma/assets/img/og.jpg" />
 <meta name="theme-color" content="#123c2c" />
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+<link rel="manifest" href="manifest.webmanifest" />
 <link rel="stylesheet" href="assets/fonts/fonts.css" />
 <link rel="stylesheet" href="assets/css/style.css" />
 </head>
@@ -53,8 +56,10 @@
 
   <section class="hero">
     <picture>
+      <source media="(min-width: 900px)" type="image/webp" srcset="assets/img/hero-wide.webp" />
       <source media="(min-width: 900px)" srcset="assets/img/hero-wide.jpg" />
-      <img class="hero__img" src="assets/img/hero-phone.jpg" alt="صينية نحاسية عامرة بحلويات مغربية تقليدية: شباكية، بريوات، غريبة، وكعب غزال" fetchpriority="high" decoding="async" />
+      <source type="image/webp" srcset="assets/img/hero-phone.webp" />
+      <img class="hero__img" src="assets/img/hero-phone.jpg" width="1200" height="900" alt="صينية نحاسية عامرة بحلويات مغربية تقليدية: شباكية، بريوات، غريبة، وكعب غزال" fetchpriority="high" decoding="async" />
     </picture>
     <div class="hero__veil" aria-hidden="true"></div>
     <div class="wrap hero__content">
