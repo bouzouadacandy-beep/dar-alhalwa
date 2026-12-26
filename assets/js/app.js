@@ -289,7 +289,7 @@
       '<div class="card__media">' +
       '<picture>' +
       '<source type="image/webp" srcset="' + esc(p.img.replace(/\.jpg$/, ".webp")) + '" />' +
-      '<img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async" width="1200" height="900" />' +
+      '<img src="' + esc(p.img) + '" alt="' + esc(p.alt || p.name) + '" loading="lazy" decoding="async" width="1200" height="900" />' +
       "</picture>" +
       (p.badge ? '<span class="card__badge">' + esc(p.badge) + "</span>" : "") +
       "</div>" +

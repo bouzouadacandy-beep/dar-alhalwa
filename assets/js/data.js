@@ -189,6 +189,7 @@ const PRODUCTS = [
     unit: "الكيلو",
     confirm: false,
     img: "assets/img/sfiha-louz.jpg",
+    alt: "صفيحة باللوز — التصويرة قريباً",
   },
   {
     id: "warqa",
@@ -199,6 +200,7 @@ const PRODUCTS = [
     unit: "الكيلو",
     confirm: false,
     img: "assets/img/warqa.jpg",
+    alt: "ورقة البسطيلة — التصويرة قريباً",
   },
   {
     id: "gift-box",
@@ -209,6 +211,7 @@ const PRODUCTS = [
     unit: "العلبة",
     confirm: false,
     img: "assets/img/gift-box.jpg",
+    alt: "علبة الهدايا — التصويرة قريباً",
   },
 ];
 

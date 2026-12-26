@@ -1,0 +1,16 @@
+import puppeteer from 'puppeteer-core';
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',headless:'new',args:['--no-sandbox','--font-render-hinting=none']});
+const p=await b.newPage();
+await p.setViewport({width:390,height:844,deviceScaleFactor:2});
+await p.goto('https://bouzouadacandy-beep.github.io/dar-alhalwa/',{waitUntil:'networkidle2',timeout:60000});
+await p.evaluate(()=>{document.querySelectorAll('img[loading="lazy"]').forEach(i=>i.loading='eager');});
+await new Promise(r=>setTimeout(r,1800));
+await p.screenshot({path:'/tmp/shots/L-hero.png'});
+await p.evaluate(()=>document.querySelector('#products').scrollIntoView({block:'start'}));
+await new Promise(r=>setTimeout(r,600));
+await p.screenshot({path:'/tmp/shots/L-grid.png'});
+await p.goto('https://bouzouadacandy-beep.github.io/dar-alhalwa/credits.html',{waitUntil:'networkidle2',timeout:60000});
+await new Promise(r=>setTimeout(r,800));
+await p.screenshot({path:'/tmp/shots/L-credits.png'});
+console.log('shots done');
+await b.close();
