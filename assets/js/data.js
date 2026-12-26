@@ -19,8 +19,12 @@ const SHOP = {
   phoneDial: "+212676047175",      // رابط الاتصال
   whatsapp: "212676047175",        // رقم واتساب بلا + (باش توصل الرسالة)
 
-  /* رابط الموقع (الكانونيك) */
+  /* رابط الموقع (الكانونيك) — للبحث، ماشي للزوار */
   siteUrl: "https://daralhalwa.on.ma",
+
+  /* الرابط اللي كيتصيفط للزوار فواتساب — خاصو يكون رابط خدام.
+     ملي يبدا daralhalwa.on.ma كيخدم، بدّل هاد السطر لـ "https://daralhalwa.on.ma/" */
+  orderLink: "https://bouzouadacandy-beep.github.io/dar-alhalwa/",
 
   currency: "درهم",
 
