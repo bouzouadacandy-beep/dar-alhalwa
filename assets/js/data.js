@@ -20,7 +20,7 @@ const SHOP = {
   whatsapp: "212676047175",        // رقم واتساب بلا + (باش توصل الرسالة)
 
   /* رابط الموقع (الكانونيك) — للبحث، ماشي للزوار */
-  siteUrl: "https://daralhalwa.on.ma",
+  siteUrl: "https://bouzouadacandy-beep.github.io/dar-alhalwa/",
 
   /* الرابط اللي كيتصيفط للزوار فواتساب — خاصو يكون رابط خدام.
      ملي يبدا daralhalwa.on.ma كيخدم، بدّل هاد السطر لـ "https://daralhalwa.on.ma/" */

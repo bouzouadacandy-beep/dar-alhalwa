@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://daralhalwa.on.ma/sitemap.xml
+Sitemap: https://bouzouadacandy-beep.github.io/dar-alhalwa/sitemap.xml
